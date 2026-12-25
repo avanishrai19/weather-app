@@ -9,3 +9,11 @@ createRoot(document.getElementById("root")).render(
   </StrictMode>
 );
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      // PWA registration is optional in unsupported or blocked contexts.
+    });
+  });
+}
+
